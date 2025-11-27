@@ -4,6 +4,7 @@
   "description": "",
   "main": "portal_backend.js",
   "scripts": {
+    "start": "node portal_backend.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
