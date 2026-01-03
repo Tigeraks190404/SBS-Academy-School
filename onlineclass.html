@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Online Classes - SBS Academy Parent Portal">
+    <title>Online Classes - SBS Academy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5BA3D8;
+            --primary-dark: #4A8FC7;
+            --secondary: #87CEEB;
+            --accent: #B0E0E6;
+            --accent-dark: #ADD8E6;
+            --green: #90D5E3;
+            --blue: #6CB4EE;
+            --text-dark: #2C3E50;
+            --text-light: #5A7FA8;
+            --bg-light: #F0F8FF;
+            --white: #FFFFFF;
+            --shadow-soft: 0 12px 30px rgba(40, 80, 120, 0.12);
+            --danger-soft: #fce4e4;
+            --danger-text: #c0392b;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            background-image: url('https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(240, 248, 255, 0.95);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--blue) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 25px 20px 20px;
+            box-shadow: 0 4px 20px rgba(91, 163, 216, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before,
+        header::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        header::before {
+            top: -45%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        header::after {
+            bottom: -30%;
+            left: -5%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto 30px;
+            padding: 0 20px;
+            min-height: calc(100vh - 250px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .heading-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading-container h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .schedule-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            border: 1px solid rgba(91, 163, 216, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .schedule-header {
+            background: linear-gradient(90deg, var(--bg-light) 0%, white 100%);
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .schedule-header h3 {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+        }
+
+        .class-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .session-list {
+            list-style: none;
+        }
+
+        .session-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+
+        .session-item:last-child {
+            border-bottom: none;
+        }
+
+        .session-item:hover {
+            background-color: rgba(240, 248, 255, 0.5);
+        }
+
+        .time-box {
+            min-width: 100px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .session-info {
+            flex: 1;
+            padding: 0 20px;
+        }
+
+        .session-info h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .session-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .btn-join {
+            background-color: #2D8CFF;
+            /* Zoom Blue */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 10px rgba(45, 140, 255, 0.2);
+        }
+
+        .btn-join:hover {
+            background-color: #1a73e8;
+            transform: translateY(-2px);
+        }
+
+        .btn-join.disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .disclaimer-note {
+            margin-top: auto;
+            background-color: var(--danger-soft);
+            border-left: 5px solid var(--danger-text);
+            padding: 20px;
+            border-radius: 8px;
+            color: var(--danger-text);
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .session-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .btn-join {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>SBS Academy</h1>
+            <nav>
+                <a href="Portalhome.html">← Back to Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="heading-container">
+            <h2>Live Online Classes</h2>
+            <p>Interactive sessions via Zoom</p>
+        </div>
+
+        <div class="schedule-card">
+            <div class="schedule-header">
+                <h3>Today's Schedule</h3>
+                <span class="class-badge" id="studentClass">Class X</span>
+            </div>
+            <ul class="session-list" id="sessionList">
+                <!-- Sessions will be injected here -->
+            </ul>
+        </div>
+
+        <div class="disclaimer-note">
+            ⚠ NOTE: Online classes will run only in the condition of school is closed offline like in Covid situation.
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const studentProfile = sessionStorage.getItem('sbsStudentProfile');
+            let student = { name: 'Demo', class: 'X A' };
+
+            if (studentProfile) {
+                try {
+                    student = JSON.parse(studentProfile);
+                } catch (e) { }
+            }
+
+            document.getElementById('studentClass').textContent = student.class || 'Class X';
+
+            // Dynamic Schedule Logic based on Class
+            const schedules = {
+                'X': [
+                    { time: '09:00 AM', subject: 'Mathematics', topic: 'Quadratic Equations', teacher: 'Mrs. R. Sharma' },
+                    { time: '11:00 AM', subject: 'Science', topic: 'Light: Reflection', teacher: 'Mr. A. Kumar' },
+                    { time: '01:00 PM', subject: 'English', topic: 'Letter Writing', teacher: 'Ms. S. Gupta' },
+                ],
+                'IX': [
+                    { time: '09:30 AM', subject: 'Social Science', topic: 'French Revolution', teacher: 'Mr. B. Singh' },
+                    { time: '11:30 AM', subject: 'Mathematics', topic: 'Polynomials', teacher: 'Mrs. R. Sharma' },
+                    { time: '01:30 PM', subject: 'Science', topic: 'Matter in Our Surroundings', teacher: 'Ms. P. Verma' },
+                ],
+                'VIII': [
+                    { time: '08:30 AM', subject: 'English', topic: 'The Ant and the Cricket', teacher: 'Mrs. L. Das' },
+                    { time: '10:30 AM', subject: 'Science', topic: 'Crop Production', teacher: 'Mr. K. Yadav' },
+                    { time: '12:30 PM', subject: 'Mathematics', topic: 'Rational Numbers', teacher: 'Mr. S. Saxena' },
+                ],
+                'VII': [
+                    { time: '09:00 AM', subject: 'Hindi', topic: 'Vasant', teacher: 'Mrs. K. Devi' },
+                    { time: '11:00 AM', subject: 'Mathematics', topic: 'Integers', teacher: 'Mr. S. Saxena' },
+                    { time: '01:00 PM', subject: 'Science', topic: 'Nutrition in Plants', teacher: 'Mr. R. Jha' },
+                ],
+                'VI': [
+                    { time: '10:00 AM', subject: 'Sanskrit', topic: 'Subhashitani', teacher: 'Mr. V. Shastri' },
+                    { time: '12:00 PM', subject: 'English', topic: 'Who Did Patrick\'s Homework?', teacher: 'Mrs. M. Roy' },
+                ],
+                'V': [
+                    { time: '09:00 AM', subject: 'EVS', topic: 'Super Senses', teacher: 'Mrs. A. Gupta' },
+                    { time: '11:00 AM', subject: 'Maths', topic: 'Shapes and Angles', teacher: 'Mr. R. Kumar' },
+                ],
+                'IV': [
+                    { time: '09:00 AM', subject: 'English', topic: 'Wake Up!', teacher: 'Ms. P. Singh' },
+                    { time: '11:00 AM', subject: 'Hindi', topic: 'Mann Ke Bhole Bhale Badal', teacher: 'Mrs. K. Devi' },
+                ],
+                'III': [
+                    { time: '10:00 AM', subject: 'Maths', topic: 'Where to Look From', teacher: 'Mrs. S. Jain' },
+                    { time: '12:00 PM', subject: 'EVS', topic: 'Poonam\'s Day Out', teacher: 'Mrs. R. Sharma' },
+                ],
+                'II': [
+                    { time: '09:00 AM', subject: 'English', topic: 'First Day at School', teacher: 'Ms. T. Vera' },
+                    { time: '11:00 AM', subject: 'Maths', topic: 'What is Long, What is Round?', teacher: 'Mrs. N. Aggarwal' },
+                ],
+                'I': [
+                    { time: '10:00 AM', subject: 'English', topic: 'A Happy Child', teacher: 'Mrs. B. Kaur' },
+                    { time: '12:00 PM', subject: 'Maths', topic: 'Shapes and Space', teacher: 'Ms. A. Yoshi' },
+                ],
+                'XI': [
+                    { time: '08:00 AM', subject: 'Physics', topic: 'Units and Measurements', teacher: 'Mr. A. Kumar' },
+                    { time: '10:00 AM', subject: 'Chemistry', topic: 'Structure of Atom', teacher: 'Dr. S. Khan' },
+                    { time: '12:00 PM', subject: 'Mathematics', topic: 'Sets', teacher: 'Mr. R. Gupta' },
+                ],
+                'XII': [
+                    { time: '09:00 AM', subject: 'Physics', topic: 'Electrostatics', teacher: 'Mr. A. Kumar' },
+                    { time: '11:00 AM', subject: 'Chemistry', topic: 'Solid State', teacher: 'Dr. S. Khan' },
+                    { time: '01:00 PM', subject: 'Biology', topic: 'Reproduction', teacher: 'Mrs. N. Singh' },
+                ]
+            };
+
+            // Extract Roman Numeral Class (e.g., "X A" -> "X")
+            const classFull = student.class || 'X A';
+            const classRoman = classFull.split(' ')[0].toUpperCase();
+
+            // Fallback to Class X if specific class not found
+            const sessions = schedules[classRoman] || schedules['X'];
+
+            const list = document.getElementById('sessionList');
+            list.innerHTML = '';
+
+            if (!sessions || sessions.length === 0) {
+                list.innerHTML = '<li class="session-item" style="justify-content:center; color: #888;">No classes scheduled for today.</li>';
+            } else {
+                sessions.forEach(session => {
+                    const li = document.createElement('li');
+                    li.className = 'session-item';
+                    li.innerHTML = `
+                        <div class="time-box">${session.time}</div>
+                        <div class="session-info">
+                            <h4>${session.subject}</h4>
+                            <p>${session.topic} • ${session.teacher}</p>
+                        </div>
+                        <a href="#" onclick="alert('Launching Zoom Meeting for ${session.subject} (${classRoman})...')" class="btn-join">
+                            📷 Join on Zoom
+                        </a>
+                    `;
+                    list.appendChild(li);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
