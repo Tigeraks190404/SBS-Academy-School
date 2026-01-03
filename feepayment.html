@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fee Payment - SBS Academy Parent Portal">
+    <title>Fee Payment - SBS Academy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5BA3D8;
+            --primary-dark: #4A8FC7;
+            --secondary: #87CEEB;
+            --accent: #B0E0E6;
+            --green: #90D5E3;
+            --blue: #6CB4EE;
+            --text-dark: #2C3E50;
+            --text-light: #5A7FA8;
+            --bg-light: #F0F8FF;
+            --white: #FFFFFF;
+            --shadow-soft: 0 12px 30px rgba(40, 80, 120, 0.12);
+            --success: #2ecc71;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(240, 248, 255, 0.96);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--blue) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 25px 20px 20px;
+            box-shadow: 0 4px 20px rgba(91, 163, 216, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before,
+        header::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        header::before {
+            top: -45%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        header::after {
+            bottom: -30%;
+            left: -5%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .heading-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading-container h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(91, 163, 216, 0.15);
+        }
+
+        .student-details h3 {
+            color: var(--text-light);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .amount-display {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .amount-display span {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .amount-display strong {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        /* Payment Form */
+        .payment-form h3 {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            border: 2px solid rgba(91, 163, 216, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option.active {
+            border-color: var(--primary);
+            background-color: rgba(91, 163, 216, 0.1);
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-option i {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 143, 199, 0.3);
+        }
+
+        .btn-pay:hover {
+            background: #3a7db5;
+            transform: translateY(-2px);
+        }
+
+        .secure-badge {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        @media (max-width: 768px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>SBS Academy</h1>
+            <nav>
+                <a href="Portalhome.html">← Back to Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="heading-container">
+            <h2>Secure Fee Payment</h2>
+            <p>Pay your school fees conveniently online.</p>
+        </div>
+
+        <div class="payment-grid">
+            <!-- Student Summary Side -->
+            <div class="card">
+                <div class="student-details">
+                    <h3>Student Summary</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Name</span>
+                        <span class="detail-value" id="studentName">Student</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Class</span>
+                        <span class="detail-value" id="studentClass">X</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Adm. No</span>
+                        <span class="detail-value" id="admissionNo">SBS2025/000</span>
+                    </div>
+                </div>
+
+                <div class="amount-display">
+                    <span>Total Payable Amount</span>
+                    <strong id="payableAmount">₹0</strong>
+                    <span style="font-size: 0.8rem; margin-top: 5px;">Includes Tuition, Exam & Transport</span>
+                </div>
+            </div>
+
+            <!-- Payment Form Side -->
+            <div class="card payment-form">
+                <h3>Select Payment Method</h3>
+
+                <div class="payment-options">
+                    <div class="payment-option active" onclick="selectMethod(this)">
+                        <strong>UPI</strong>
+                        <div style="font-size: 0.8rem; color: #666">GPay/PhonePe</div>
+                    </div>
+                    <div class="payment-option" onclick="selectMethod(this)">
+                        <strong>Card</strong>
+                        <div style="font-size: 0.8rem; color: #666">Debit/Credit</div>
+                    </div>
+                    <div class="payment-option" onclick="selectMethod(this)">
+                        <strong>NetBank</strong>
+                        <div style="font-size: 0.8rem; color: #666">All Banks</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Note (Optional)</label>
+                    <input type="text" placeholder="e.g., Quarter 2 Fee"
+                        style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+
+                <button class="btn-pay" onclick="processPayment()">Pay Now</button>
+
+                <div class="secure-badge">
+                    🔒 256-bit SSL Encrypted Payment
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h3 style="color: var(--text-dark); margin-bottom: 10px;">Payment Successful!</h3>
+            <p style="color: var(--text-light); margin-bottom: 20px;">Thank you. Your transaction ID is <span
+                    style="font-family: monospace;">TXN782346</span>.</p>
+            <button class="btn-pay" onclick="window.location.href='feedetails.html'" style="padding: 12px;">View
+                Receipt</button>
+        </div>
+    </div>
+
+    <script>
+        function selectMethod(el) {
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function processPayment() {
+            const btn = document.querySelector('.btn-pay');
+            const originalText = btn.textContent;
+
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                document.getElementById('successModal').style.display = 'flex';
+                btn.textContent = originalText;
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }, 1500);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const studentProfile = sessionStorage.getItem('sbsStudentProfile');
+            let student = { name: 'Demo Student', class: 'X', admissionNo: 'SBS2025/Demo' };
+
+            if (studentProfile) {
+                try {
+                    student = JSON.parse(studentProfile);
+                } catch (e) { }
+            }
+
+            document.getElementById('studentName').textContent = student.name;
+            document.getElementById('studentClass').textContent = student.class;
+            document.getElementById('admissionNo').textContent = student.admissionNo;
+
+            // Fee Logic
+            let fee = 20000; // Default
+            const cls = student.class ? student.class.split(' ')[0] : 'X'; // Get roman part
+
+            // Simple roman to simple mapping or grouping
+            const low = ['I', 'II', 'III', 'IV', 'V', '1', '2', '3', '4', '5'];
+            const mid = ['VI', 'VII', 'VIII', '6', '7', '8'];
+            const high = ['IX', 'X', '9', '10'];
+            const senior = ['XI', 'XII', '11', '12'];
+
+            if (low.includes(cls)) fee = 15000;
+            else if (mid.includes(cls)) fee = 18000;
+            else if (high.includes(cls)) fee = 21000;
+            else if (senior.includes(cls)) fee = 25000;
+
+            document.getElementById('payableAmount').textContent = `₹${fee.toLocaleString('en-IN')}`;
+        });
+    </script>
+</body>
+
+</html>
