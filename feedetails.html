@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fee Details - SBS Academy Parent Portal">
+    <title>Fee Details - SBS Academy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5BA3D8;
+            --primary-dark: #4A8FC7;
+            --secondary: #87CEEB;
+            --accent: #B0E0E6;
+            --accent-dark: #ADD8E6;
+            --green: #90D5E3;
+            --blue: #6CB4EE;
+            --text-dark: #2C3E50;
+            --text-light: #5A7FA8;
+            --bg-light: #F0F8FF;
+            --white: #FFFFFF;
+            --shadow-soft: 0 12px 30px rgba(40, 80, 120, 0.12);
+            --success: #2ecc71;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(240, 248, 255, 0.95);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--blue) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 25px 20px 20px;
+            box-shadow: 0 4px 20px rgba(91, 163, 216, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before,
+        header::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        header::before {
+            top: -45%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        header::after {
+            bottom: -30%;
+            left: -5%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .school-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            margin-top: 5px;
+        }
+
+        nav {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 12px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            font-size: 2.2rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .student-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+            border-left: 5px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .student-info h3 {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .student-info span {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .payment-status-card {
+            background-color: rgba(91, 163, 216, 0.08);
+            /* Light Blue Tint */
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .payment-status-card strong {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .payment-status-card small {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .fee-table-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            border: 1px solid rgba(91, 163, 216, 0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, var(--bg-light) 0%, white 100%);
+        }
+
+        th {
+            text-align: left;
+            padding: 20px 25px;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(91, 163, 216, 0.1);
+        }
+
+        td {
+            padding: 20px 25px;
+            color: var(--text-dark);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(240, 248, 255, 0.5);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-paid {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background-color: rgba(241, 196, 15, 0.15);
+            color: #d3ad06;
+        }
+
+        .status-overdue {
+            background-color: rgba(231, 76, 60, 0.15);
+            color: var(--danger);
+        }
+
+        .action-link {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .student-summary {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .fee-table-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-top">
+                <div>
+                    <h1>SBS Academy</h1>
+                    <p class="school-subtitle">Parent Portal - Fee Details</p>
+                </div>
+            </div>
+            <nav>
+                <a href="Portalhome.html">← Back to Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="section-heading">
+            <h2>Fee Status & History</h2>
+            <p>Track payments, upcoming dues, and receipts.</p>
+        </div>
+
+        <div class="student-summary">
+            <div class="student-info">
+                <h3 id="studentName">Student Name</h3>
+                <span id="admissionInfo">Admission No: - | Class: -</span>
+            </div>
+            <div class="payment-status-card">
+                <strong id="feePercentage">0%</strong>
+                <small>Total Session Fees Paid</small>
+            </div>
+        </div>
+
+        <div class="fee-table-container">
+            <table id="feeTable">
+                <thead>
+                    <tr>
+                        <th>Term / Quarter</th>
+                        <th>Amount</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Payment Date/Mode</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="feeTableBody">
+                    <!-- Rows will be inserted here -->
+                </tbody>
+            </table>
+            <div id="noRecords" class="empty-state" style="display: none;">
+                No fee records found for this student.
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mock Data for Fee Ledger (Mirrors backend logic)
+        const feeLedgerMock = {
+            'SBS2025/087': [
+                { term: 'Q1 (Apr-Jun)', amount: 19500, due: '2024-04-10', paidOn: '2024-04-12', mode: 'UPI' },
+                { term: 'Q2 (Jul-Sep)', amount: 19500, due: '2024-07-10', paidOn: '2024-07-10', mode: 'NetBanking' },
+                { term: 'Q3 (Oct-Dec)', amount: 19500, due: '2024-10-10', paidOn: null, mode: null },
+                { term: 'Q4 (Jan-Mar)', amount: 19500, due: '2025-01-10', paidOn: null, mode: null },
+            ],
+            'SBS2025/102': [
+                { term: 'Q1 (Apr-Jun)', amount: 18000, due: '2024-04-10', paidOn: '2024-04-08', mode: 'UPI' },
+                { term: 'Q2 (Jul-Sep)', amount: 18000, due: '2024-07-10', paidOn: '2024-07-05', mode: 'Card' },
+                { term: 'Q3 (Oct-Dec)', amount: 18000, due: '2024-10-10', paidOn: '2024-10-06', mode: 'UPI' },
+                { term: 'Q4 (Jan-Mar)', amount: 18000, due: '2025-01-10', paidOn: '2025-01-03', mode: 'UPI' },
+            ],
+            // Default generic structure if not found specifically
+            'DEFAULT': [
+                { term: 'Q1 (Apr-Jun)', amount: 20000, due: '2024-04-10', paidOn: null, mode: null },
+                { term: 'Q2 (Jul-Sep)', amount: 20000, due: '2024-07-10', paidOn: null, mode: null },
+                { term: 'Q3 (Oct-Dec)', amount: 20000, due: '2024-10-10', paidOn: null, mode: null },
+                { term: 'Q4 (Jan-Mar)', amount: 20000, due: '2025-01-10', paidOn: null, mode: null },
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const studentProfile = sessionStorage.getItem('sbsStudentProfile');
+
+            if (!studentProfile) {
+                // Determine if we should redirect or just show demo data
+                // window.location.href = 'parentsportal.html'; 
+                // For dev purposes, let's allow viewing if opened directly, maybe with a warning?
+                // But typically we'd redirect.
+                console.warn("No student profile found in session.");
+            }
+
+            let student = {};
+            try {
+                student = studentProfile ? JSON.parse(studentProfile) : { name: 'Demo Student', admissionNo: 'SBS2025/087', class: 'X A' };
+            } catch (e) {
+                student = { name: 'Demo Student', admissionNo: 'SBS2025/087', class: 'X A' };
+            }
+
+            // Fill header info
+            document.getElementById('studentName').textContent = student.name;
+            document.getElementById('admissionInfo').textContent = `Admission No: ${student.admissionNo} | Class: ${student.class}`;
+
+            // Get Fees
+            const admNo = student.admissionNo || '';
+            // Try to match exact or fallback to part of it, or default
+            let fees = feeLedgerMock[admNo] || feeLedgerMock['DEFAULT'];
+
+            // If the user hasn't logged in with a specific mock ID that exists in our limited mock data, 
+            // we might want to generate some dummy state based on the "feesPaidPercent" from the profile if available.
+            // But for now, let's just stick to the specific mock data or the default.
+
+            // Calculate Stats
+            const totalFees = fees.reduce((acc, curr) => acc + curr.amount, 0);
+            const paidFees = fees.filter(f => f.paidOn).reduce((acc, curr) => acc + curr.amount, 0);
+            const percent = totalFees > 0 ? Math.round((paidFees / totalFees) * 100) : 0;
+
+            document.getElementById('feePercentage').textContent = `${percent}%`;
+
+            renderTable(fees);
+        });
+
+        function renderTable(fees) {
+            const tbody = document.getElementById('feeTableBody');
+            tbody.innerHTML = '';
+
+            if (!fees || fees.length === 0) {
+                document.getElementById('noRecords').style.display = 'block';
+                return;
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+
+            fees.forEach(record => {
+                const tr = document.createElement('tr');
+
+                const isPaid = !!record.paidOn;
+                let statusClass = 'status-pending';
+                let statusText = 'Pending';
+
+                if (isPaid) {
+                    statusClass = 'status-paid';
+                    statusText = 'Paid';
+                } else if (record.due < today) {
+                    statusClass = 'status-overdue';
+                    statusText = 'Overdue';
+                }
+
+                tr.innerHTML = `
+                    <td><strong>${record.term}</strong></td>
+                    <td>₹${record.amount.toLocaleString('en-IN')}</td>
+                    <td>${record.due}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>${isPaid ? `${record.paidOn} <br><small>(${record.mode})</small>` : '-'}</td>
+                    <td>
+                        ${isPaid
+                        ? `<a href="#" class="action-link">Download Receipt</a>`
+                        : `<a href="#" class="action-link">Pay Now</a>`}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+
+</html>
