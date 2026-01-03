@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Learn Videos - SBS Academy Parent Portal">
+    <title>E-Learn Videos - SBS Academy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5BA3D8;
+            --primary-dark: #4A8FC7;
+            --secondary: #87CEEB;
+            --accent: #B0E0E6;
+            --text-dark: #2C3E50;
+            --text-light: #5A7FA8;
+            --bg-light: #F0F8FF;
+            --white: #FFFFFF;
+            --shadow-soft: 0 12px 30px rgba(40, 80, 120, 0.12);
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            background-image: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(240, 248, 255, 0.95);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 25px 20px 20px;
+            box-shadow: 0 4px 20px rgba(91, 163, 216, 0.2);
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .heading-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading-container h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-tab {
+            padding: 10px 25px;
+            background: white;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            font-weight: 700;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(91, 163, 216, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .filter-tab:hover:not(.active) {
+            background: #eef7fc;
+            color: var(--primary);
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(40, 80, 120, 0.15);
+        }
+
+        .thumbnail {
+            height: 180px;
+            background-color: #ddd;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        /* Simulated Play Button Overlay */
+        .thumbnail::after {
+            content: '▶';
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover .thumbnail::after {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        /* Colorful Gradients for Thumbnails based on Subject */
+        .thumb-math {
+            background: linear-gradient(45deg, #FF9A9E 0%, #FECFEF 99%, #FECFEF 100%);
+        }
+
+        .thumb-science {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+        }
+
+        .thumb-english {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+        }
+
+        .thumb-social {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .subject-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .video-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .watch-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .watch-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>SBS Academy</h1>
+            <nav>
+                <a href="Portalhome.html">← Back to Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="heading-container">
+            <h2>E-Learning Library</h2>
+            <p>Curated video lessons aligned with CBSE Syllabus for <span id="classDisplay"
+                    style="font-weight: 700;">Class X</span></p>
+        </div>
+
+        <div class="filter-tabs" id="subjectFilters">
+            <div class="filter-tab active" data-subject="All">All</div>
+            <div class="filter-tab" data-subject="Mathematics">Mathematics</div>
+            <div class="filter-tab" data-subject="Science">Science</div>
+            <div class="filter-tab" data-subject="English">English</div>
+            <div class="filter-tab" data-subject="Social Science">Social Science</div>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos will be injected here -->
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const studentProfile = sessionStorage.getItem('sbsStudentProfile');
+            let student = { name: 'Demo', class: 'X A' };
+
+            if (studentProfile) {
+                try {
+                    student = JSON.parse(studentProfile);
+                } catch (e) { }
+            }
+
+            // Detect Class
+            const classFull = student.class || 'X';
+            let classRoman = classFull.split(' ')[0].toUpperCase().replace('CLASS', '').trim();
+            const map = { '1': 'I', '2': 'II', '3': 'III', '4': 'IV', '5': 'V', '6': 'VI', '7': 'VII', '8': 'VIII', '9': 'IX', '10': 'X', '11': 'XI', '12': 'XII' };
+            if (map[classRoman]) classRoman = map[classRoman];
+
+            document.getElementById('classDisplay').textContent = `Class ${classRoman}`;
+
+            // Mock Data: Class -> Videos
+            // NOTE: For 'demo' purposes, we define a few key classes. 
+            // Ideally this comes from an API.
+            const library = {
+                'X': [
+                    { title: 'Real Numbers - Introduction', subject: 'Mathematics', desc: 'Understanding Euclid\'s Division Lemma and Fundamental Theorem of Arithmetic.', thumbClass: 'thumb-math' },
+                    { title: 'Polynomials - Zeroes & Coefficients', subject: 'Mathematics', desc: 'Relationship between zeroes and coefficients of a polynomial.', thumbClass: 'thumb-math' },
+                    { title: 'Chemical Reactions & Equations', subject: 'Science', desc: 'Balancing chemical equations and types of chemical reactions.', thumbClass: 'thumb-science' },
+                    { title: 'Life Processes - Nutrition', subject: 'Science', desc: 'Autotrophic and Heterotrophic nutrition explained.', thumbClass: 'thumb-science' },
+                    { title: 'A Letter to God', subject: 'English', desc: 'Chapter 1: Lencho\'s faith in God.', thumbClass: 'thumb-english' },
+                    { title: 'Rise of Nationalism in Europe', subject: 'Social Science', desc: 'The French Revolution and the Idea of the Nation.', thumbClass: 'thumb-social' },
+                ],
+                'IX': [
+                    { title: 'Number Systems', subject: 'Mathematics', desc: 'Irrational numbers and real number line.', thumbClass: 'thumb-math' },
+                    { title: 'Matter in Our Surroundings', subject: 'Science', desc: 'Physical nature of matter and states of matter.', thumbClass: 'thumb-science' },
+                    { title: 'The Fun They Had', subject: 'English', desc: 'Isaac Asimov\'s story about future schools.', thumbClass: 'thumb-english' },
+                ],
+                'VIII': [
+                    { title: 'Rational Numbers', subject: 'Mathematics', desc: 'Properties of rational numbers.', thumbClass: 'thumb-math' },
+                    { title: 'Crop Production and Management', subject: 'Science', desc: 'Agricultural practices and irrigation.', thumbClass: 'thumb-science' },
+                    { title: 'The Best Christmas Present', subject: 'English', desc: 'A story of war and peace.', thumbClass: 'thumb-english' },
+                ],
+                'VII': [
+                    { title: 'Integers', subject: 'Mathematics', desc: 'Addition and Subtraction of Integers.', thumbClass: 'thumb-math' },
+                    { title: 'Nutrition in Plants', subject: 'Science', desc: 'Modes of nutrition in plants.', thumbClass: 'thumb-science' },
+                ],
+                'VI': [
+                    { title: 'Knowing Our Numbers', subject: 'Mathematics', desc: 'Large numbers and estimation.', thumbClass: 'thumb-math' },
+                    { title: 'Food: Where Does It Come From?', subject: 'Science', desc: 'Food variety and sources.', thumbClass: 'thumb-science' },
+                ],
+                // Generic fallback for others (Primary/Senior)
+                'DEFAULT': [
+                    { title: 'General Knowledge Booster', subject: 'General', desc: 'Interesting facts about the world.', thumbClass: 'thumb-social' },
+                    { title: 'Basic Mathematics', subject: 'Mathematics', desc: 'Foundation concepts refresh.', thumbClass: 'thumb-math' }
+                ]
+            };
+
+            let videos = library[classRoman];
+
+            // If explicit class not found, try to map to sensible defaults or show generic
+            if (!videos) {
+                // For XI/XII show generic or if primary show generic
+                videos = library['DEFAULT'];
+            }
+
+            const grid = document.getElementById('videoGrid');
+            const filters = document.querySelectorAll('.filter-tab');
+
+            function renderVideos(filterSubject) {
+                grid.innerHTML = '';
+
+                const filtered = filterSubject === 'All'
+                    ? videos
+                    : videos.filter(v => v.subject === filterSubject);
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '<div class="empty-state">No videos found for this subject.</div>';
+                    return;
+                }
+
+                filtered.forEach(video => {
+                    const card = document.createElement('div');
+                    card.className = 'video-card';
+                    card.innerHTML = `
+                        <div class="thumbnail ${video.thumbClass}"></div>
+                        <div class="card-content">
+                            <span class="subject-tag">${video.subject}</span>
+                            <h3 class="video-title">${video.title}</h3>
+                            <p class="video-desc">${video.desc}</p>
+                            <a href="#" class="watch-btn" onclick="alert('Playing video: ${video.title}')">Watch Video</a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // Init
+            renderVideos('All');
+
+            // Filters
+            filters.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active
+                    filters.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    renderVideos(tab.dataset.subject);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

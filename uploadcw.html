@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload Classwork - SBS Academy Parent Portal">
+    <title>Upload Classwork - SBS Academy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5BA3D8;
+            --primary-dark: #4A8FC7;
+            --secondary: #87CEEB;
+            --accent: #B0E0E6;
+            --text-dark: #2C3E50;
+            --text-light: #5A7FA8;
+            --bg-light: #F0F8FF;
+            --white: #FFFFFF;
+            --shadow-soft: 0 12px 30px rgba(40, 80, 120, 0.12);
+            --success: #4CAF50;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(240, 248, 255, 0.95);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 25px 20px 20px;
+            box-shadow: 0 4px 20px rgba(91, 163, 216, 0.2);
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(91, 163, 216, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .btn-upload {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-upload:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(91, 163, 216, 0.3);
+        }
+
+        /* History List */
+        .history-list {
+            list-style: none;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            background: #f8fbff;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            background: #f0f7ff;
+        }
+
+        .history-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .history-info {
+            flex: 1;
+        }
+
+        .history-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .history-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: #def7ec;
+            color: #03543f;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>SBS Academy</h1>
+            <nav>
+                <a href="Portalhome.html">← Back to Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h2>Upload Classwork</h2>
+            <p>Submit your assignments for <span id="classDisplay" style="font-weight: 700;">Class X</span></p>
+        </div>
+
+        <div class="content-grid">
+            <!-- Upload Form -->
+            <div class="card">
+                <h3>New Submission</h3>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="subjectSelect">Subject</label>
+                        <select id="subjectSelect" class="form-control" required>
+                            <option value="">Select Subject</option>
+                            <!-- Options injected by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignmentTitle">Assignment Title / Chapter Name</label>
+                        <input type="text" id="assignmentTitle" class="form-control"
+                            placeholder="e.g. Algebra Homework Ex 2.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appLink">Link (Optional - Google Drive/OneDrive)</label>
+                        <input type="url" id="appLink" class="form-control" placeholder="https://...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fileInput">Attach File (PDF/IMG, Max 5MB)</label>
+                        <input type="file" id="fileInput" class="form-control" style="padding: 10px;">
+                    </div>
+
+                    <button type="submit" class="btn-upload">
+                        <span>📤 Upload Submission</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- History -->
+            <div class="card">
+                <h3>Previous Uploads</h3>
+                <div id="historyList" class="history-list">
+                    <!-- History injected by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check Auth
+            const studentProfile = sessionStorage.getItem('sbsStudentProfile');
+            let student = { name: 'Demo Student', class: 'X A' };
+
+            if (studentProfile) {
+                try {
+                    student = JSON.parse(studentProfile);
+                } catch (e) { }
+            }
+
+            // Determine Class
+            const classFull = student.class || 'X';
+            let classRoman = classFull.split(' ')[0].toUpperCase().replace('CLASS', '').trim();
+            const map = { '1': 'I', '2': 'II', '3': 'III', '4': 'IV', '5': 'V', '6': 'VI', '7': 'VII', '8': 'VIII', '9': 'IX', '10': 'X', '11': 'XI', '12': 'XII' };
+            if (map[classRoman]) classRoman = map[classRoman];
+
+            document.getElementById('classDisplay').textContent = `Class ${classRoman}`;
+
+            // Mock Data
+            const subjects = {
+                'X': ['Mathematics', 'Science', 'English', 'Social Science', 'Hindi', 'Computer App'],
+                'IX': ['Mathematics', 'Science', 'English', 'Social Science', 'Hindi', 'AI'],
+                'DEFAULT': ['Mathematics', 'Science', 'English', 'Social Studies', 'Hindi', 'GK']
+            };
+
+            const subList = subjects[classRoman] || subjects['DEFAULT'];
+            const select = document.getElementById('subjectSelect');
+
+            subList.forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                select.appendChild(opt);
+            });
+
+            // Mock History
+            const mockHistory = [
+                { title: 'Trigonometry Worksheet', subject: 'Mathematics', date: '2 Jan 2025', status: 'Reviewed' },
+                { title: 'Carbon Compounds Notes', subject: 'Science', date: '28 Dec 2024', status: 'Pending' },
+                { title: 'Letter Writing', subject: 'English', date: '20 Dec 2024', status: 'Reviewed' }
+            ];
+
+            const historyContainer = document.getElementById('historyList');
+            mockHistory.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.innerHTML = `
+                    <div class="history-icon">📄</div>
+                    <div class="history-info">
+                        <span class="history-title">${item.title}</span>
+                        <div class="history-meta">
+                            ${item.subject} • ${item.date}
+                        </div>
+                    </div>
+                    <span class="status-badge" style="background: ${item.status === 'Pending' ? '#fff3cd' : '#def7ec'}; color: ${item.status === 'Pending' ? '#856404' : '#03543f'}">${item.status}</span>
+                `;
+                historyContainer.appendChild(div);
+            });
+
+            // Handle Submit
+            document.getElementById('uploadForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const subject = select.value;
+                const title = document.getElementById('assignmentTitle').value;
+
+                // Simulate Upload
+                const btn = document.querySelector('.btn-upload');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = 'Uploading...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    alert(`Success! \n\n"${title}" for ${subject} has been uploaded successfully.`);
+
+                    // Add to list visually (temporary)
+                    const div = document.createElement('div');
+                    div.className = 'history-item';
+                    div.style.animation = 'fadeIn 0.5s';
+                    div.innerHTML = `
+                        <div class="history-icon">📄</div>
+                        <div class="history-info">
+                            <span class="history-title">${title}</span>
+                            <div class="history-meta">
+                                ${subject} • Just Now
+                            </div>
+                        </div>
+                        <span class="status-badge" style="background: #fff3cd; color: #856404">Pending</span>
+                    `;
+                    historyContainer.insertBefore(div, historyContainer.firstChild);
+
+                    // Reset form
+                    e.target.reset();
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+
+</html>
