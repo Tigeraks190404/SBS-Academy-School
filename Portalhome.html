@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SBS Academy Parent Portal Dashboard. Access online classes, e-learning videos, school work, fee details, attendance, and more.">
+    <meta name="description"
+        content="SBS Academy Parent Portal Dashboard. Access online classes, e-learning videos, school work, fee details, attendance, and more.">
     <title>Portal Home - SBS Academy</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -313,6 +317,7 @@
         }
     </style>
 </head>
+
 <body>
     <header>
         <div class="header-content">
@@ -342,9 +347,9 @@
             <div class="card profile-card">
                 <div class="avatar">AP</div>
                 <div class="profile-details">
-                    <h2>Ananya Pratap (Class VIII B)</h2>
-                    <span>Admission No: SBS2025/087</span>
-                    <span>Parent: Mr. & Mrs. Pratap | Contact: +91 9876543210</span>
+                    <h2 id="studentName">Student Name</h2>
+                    <span id="admissionNumber">Admission No: -</span>
+                    <span id="parentInfo">Parent: - | Contact: -</span>
                     <div class="quick-stats">
                         <div class="quick-stat">Attendance: 94%</div>
                         <div class="quick-stat">Fees Paid: 75%</div>
@@ -362,12 +367,14 @@
         <div class="dashboard-grid">
             <div class="card">
                 <h3>Online Class</h3>
-                <p>Join today's live sessions for Mathematics (10:00 AM) and Science (12:30 PM). Link available 10 minutes prior.</p>
+                <p>Join today's live sessions for Mathematics (10:00 AM) and Science (12:30 PM). Link available 10
+                    minutes prior.</p>
                 <a href="#">Join Session →</a>
             </div>
             <div class="card">
                 <h3>E-Learn Videos</h3>
-                <p>Explore curated video lessons aligned with the CBSE syllabus. New uploads every Monday and Thursday.</p>
+                <p>Explore curated video lessons aligned with the CBSE syllabus. New uploads every Monday and Thursday.
+                </p>
                 <a href="#">Browse Library →</a>
             </div>
             <div class="card">
@@ -390,8 +397,9 @@
         <div class="dashboard-grid">
             <div class="card">
                 <h3>Fee Details</h3>
-                <p>Quarterly dues summary with receipts and concession updates. Next installment due: 15 January 2025.</p>
-                <a href="#">View Statement →</a>
+                <p>Quarterly dues summary with receipts and concession updates. Next installment due: 15 January 2025.
+                </p>
+                <a href="attandancedetail.html">View Statement →</a>
             </div>
             <div class="card">
                 <h3>Fee Payment</h3>
@@ -401,7 +409,7 @@
             <div class="card">
                 <h3>Attendance</h3>
                 <p>Track daily, monthly, and session-wise attendance. Receive instant alerts for absences.</p>
-                <a href="#">Attendance Log →</a>
+                <a href="attandancedetail.html">Attendance Log →</a>
             </div>
             <div class="card">
                 <h3>My Profile</h3>
@@ -415,7 +423,36 @@
         <p>Sardar Bhagat Singh Academy | Pokhra Tola, Gaunar Khas, Chauri Chaura, Gorakhpur-273201 (UP)</p>
         <p>© 2025 SBS Academy Parent Portal. All rights reserved.</p>
     </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = sessionStorage.getItem('sbsPortalToken');
+            const studentProfile = sessionStorage.getItem('sbsStudentProfile');
+
+            if (!token || !studentProfile) {
+                // Not logged in, redirect
+                window.location.href = 'parentsportal.html';
+                return;
+            }
+
+            try {
+                const student = JSON.parse(studentProfile);
+
+                // Update Profile Card
+                document.getElementById('studentName').textContent = `${student.name || 'Student'} (${student.class || ''})`;
+                document.getElementById('admissionNumber').textContent = `Admission No: ${student.admissionNo || student.admissionNumber || 'N/A'}`;
+
+                const parentText = `Parent: ${student.fatherName || 'Guardian'} | Contact: ${student.phone || student.contact || 'N/A'}`;
+                document.getElementById('parentInfo').textContent = parentText;
+
+                // Update Avatar Initials
+                const initials = (student.name || 'S').match(/(\b\S)?/g).join('').match(/(^\S|\S$)?/g).join('').toUpperCase();
+                document.querySelector('.avatar').textContent = initials;
+
+            } catch (e) {
+                console.error('Error parsing student profile', e);
+            }
+        });
+    </script>
 </body>
+
 </html>
-
-

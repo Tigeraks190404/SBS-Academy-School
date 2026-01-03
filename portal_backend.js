@@ -73,6 +73,94 @@ const students = [
       password: 'Kabir@123',
     },
   },
+  {
+    admissionNo: 'SBS2025/135',
+    name: 'Aayush Singh',
+    class: 'VIII A',
+    parents: 'Mr. Saahab Singh',
+    contact: '+91 9988776655',
+    attendance: 88,
+    feesPaidPercent: 60,
+    assignmentsPending: 2,
+    nextFeeDue: '2025-02-10',
+    sessions: [
+      { subject: 'Maths', time: '9:00 AM', link: 'https://zoom.example/maths' },
+      { subject: 'Science', time: '11:00 AM', link: 'https://zoom.example/science' },
+    ],
+    credentials: {
+      password: 'Aayush@123',
+    },
+  },
+  {
+    admissionNo: 'SBS2025/136',
+    name: 'Dipanjali Singh',
+    class: 'IX B',
+    parents: 'Mr. Saahab Singh',
+    contact: '+91 9988776655',
+    attendance: 92,
+    feesPaidPercent: 80,
+    assignmentsPending: 0,
+    nextFeeDue: '2025-03-15',
+    sessions: [
+      { subject: 'English', time: '10:00 AM', link: 'https://zoom.example/english' },
+      { subject: 'History', time: '12:00 PM', link: 'https://zoom.example/history' },
+    ],
+    credentials: {
+      password: 'Dipanjali@123',
+    },
+  },
+  {
+    admissionNo: 'SBS2025/137',
+    name: 'Rohan Gupta',
+    class: 'VII C',
+    parents: 'Mr. & Mrs. Gupta',
+    contact: '+91 9123412345',
+    attendance: 85,
+    feesPaidPercent: 40,
+    assignmentsPending: 4,
+    nextFeeDue: '2025-01-20',
+    sessions: [
+      { subject: 'Physics', time: '8:00 AM', link: 'https://zoom.example/physics' },
+    ],
+    credentials: {
+      password: 'Rohan@123',
+    },
+  },
+  {
+    admissionNo: 'SBS2025/138',
+    name: 'Sneha Verma',
+    class: 'X A',
+    parents: 'Mr. & Mrs. Verma',
+    contact: '+91 9876123456',
+    attendance: 98,
+    feesPaidPercent: 95,
+    assignmentsPending: 0,
+    nextFeeDue: '2025-02-28',
+    sessions: [
+      { subject: 'Chemistry', time: '9:30 AM', link: 'https://zoom.example/chemistry' },
+      { subject: 'Maths', time: '11:30 AM', link: 'https://zoom.example/maths' },
+    ],
+    credentials: {
+      password: 'Sneha@123',
+    },
+  },
+  {
+    admissionNo: 'SBS2025/139',
+    name: 'Vikram Singh',
+    class: 'VIII B',
+    parents: 'Mr. & Mrs. Singh',
+    contact: '+91 8899776655',
+    attendance: 78,
+    feesPaidPercent: 20,
+    assignmentsPending: 6,
+    nextFeeDue: '2025-01-10',
+    sessions: [
+      { subject: 'Biology', time: '10:30 AM', link: 'https://zoom.example/biology' },
+    ],
+    credentials: {
+      password: 'Vikram@123',
+    },
+  },
 ];
 
 const feeLedger = {
@@ -93,6 +181,26 @@ const feeLedger = {
     { term: 'Q2', amount: 21000, paidOn: null, mode: null },
     { term: 'Q3', amount: 21000, paidOn: null, mode: null },
     { term: 'Q4', amount: 21000, paidOn: null, mode: null },
+  ],
+  'SBS2025/135': [
+    { term: 'Q1', amount: 20000, paidOn: '2024-04-15', mode: 'UPI' },
+    { term: 'Q2', amount: 20000, paidOn: '2024-07-20', mode: 'Cash' },
+  ],
+  'SBS2025/136': [
+    { term: 'Q1', amount: 22000, paidOn: '2024-04-10', mode: 'NetBanking' },
+    { term: 'Q2', amount: 22000, paidOn: '2024-07-15', mode: 'UPI' },
+    { term: 'Q3', amount: 22000, paidOn: '2024-10-10', mode: 'Card' },
+  ],
+  'SBS2025/137': [
+    { term: 'Q1', amount: 18000, paidOn: '2024-04-05', mode: 'Cash' },
+  ],
+  'SBS2025/138': [
+    { term: 'Q1', amount: 23000, paidOn: '2024-04-02', mode: 'UPI' },
+    { term: 'Q2', amount: 23000, paidOn: '2024-07-02', mode: 'UPI' },
+    { term: 'Q3', amount: 23000, paidOn: '2024-10-02', mode: 'UPI' },
+  ],
+  'SBS2025/139': [
+    { term: 'Q1', amount: 19000, paidOn: '2024-04-25', mode: 'Cash' },
   ],
 };
 

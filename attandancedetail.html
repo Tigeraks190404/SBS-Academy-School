@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Student Attendance Details - SBS Academy Parent Portal. View monthly attendance records and status.">
+    <title>Attendance Details - SBS Academy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5BA3D8;
+            --primary-dark: #4A8FC7;
+            --secondary: #87CEEB;
+            --accent: #B0E0E6;
+            --accent-dark: #ADD8E6;
+            --green: #27ae60;
+            --green-light: #d5f5e3;
+            --red: #e74c3c;
+            --red-light: #fadbd8;
+            --yellow: #f39c12;
+            --yellow-light: #fdebd0;
+            --blue: #6CB4EE;
+            --text-dark: #2C3E50;
+            --text-light: #5A7FA8;
+            --bg-light: #F0F8FF;
+            --white: #FFFFFF;
+            --shadow-soft: 0 12px 30px rgba(40, 80, 120, 0.12);
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(240, 248, 255, 0.88);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--blue) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 25px 20px 20px;
+            box-shadow: 0 4px 20px rgba(91, 163, 216, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .school-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin-top: 5px;
+        }
+
+        nav {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 50px auto 80px;
+            padding: 0 20px;
+        }
+
+        .attendance-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(91, 163, 216, 0.18);
+        }
+
+        .attendance-card h2 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sub-header {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .attendance-table-container {
+            overflow-x: auto;
+            border: 1px solid rgba(91, 163, 216, 0.2);
+            border-radius: 16px;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(91, 163, 216, 0.1);
+            font-size: 1rem;
+        }
+
+        .attendance-table th {
+            background-color: rgba(91, 163, 216, 0.08);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .attendance-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-excellent {
+            background-color: var(--green-light);
+            color: var(--green);
+        }
+
+        .status-good {
+            background-color: var(--yellow-light);
+            color: var(--yellow);
+        }
+
+        .status-poor {
+            background-color: var(--red-light);
+            color: var(--red);
+        }
+
+        .progress-bar-bg {
+            width: 100px;
+            height: 8px;
+            background-color: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--text-dark);
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-card {
+                padding: 25px;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-top">
+                <div>
+                    <h1>SBS Academy</h1>
+                    <p class="school-subtitle">(Sardar Bhagat Singh Academy)</p>
+                </div>
+            </div>
+            <nav>
+                <a href="Portalhome.html">← Back to Dashboard</a>
+                <a href="parentsportal.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="attendance-card">
+            <h2>Attendance Record (Monthly)</h2>
+            <p class="sub-header" id="studentDetailHeader">Student: <strong>Loading...</strong> | Academic Session:
+                2025-26</p>
+
+            <div class="attendance-table-container">
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Total Working Days</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>April 2025</td>
+                            <td>24</td>
+                            <td>23</td>
+                            <td>1</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 96%; background: var(--green);"></div>
+                                </div>
+                                96%
+                            </td>
+                            <td><span class="status-badge status-excellent">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td>May 2025</td>
+                            <td>20</td>
+                            <td>18</td>
+                            <td>2</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 90%; background: var(--green);"></div>
+                                </div>
+                                90%
+                            </td>
+                            <td><span class="status-badge status-excellent">Good</span></td>
+                        </tr>
+                        <tr>
+                            <td>June 2025</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td style="font-style: italic; color: #888;">Summer Break</td>
+                        </tr>
+                        <tr>
+                            <td>July 2025</td>
+                            <td>25</td>
+                            <td>24</td>
+                            <td>1</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 96%; background: var(--green);"></div>
+                                </div>
+                                96%
+                            </td>
+                            <td><span class="status-badge status-excellent">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td>August 2025</td>
+                            <td>23</td>
+                            <td>20</td>
+                            <td>3</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 87%; background: var(--yellow);"></div>
+                                </div>
+                                87%
+                            </td>
+                            <td><span class="status-badge status-good">Average</span></td>
+                        </tr>
+                        <tr>
+                            <td>September 2025</td>
+                            <td>24</td>
+                            <td>22</td>
+                            <td>2</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 92%; background: var(--green);"></div>
+                                </div>
+                                92%
+                            </td>
+                            <td><span class="status-badge status-excellent">Good</span></td>
+                        </tr>
+                        <tr>
+                            <td>October 2025</td>
+                            <td>22</td>
+                            <td>15</td>
+                            <td>7</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 68%; background: var(--red);"></div>
+                                </div>
+                                68%
+                            </td>
+                            <td><span class="status-badge status-poor">Low</span></td>
+                        </tr>
+                        <tr>
+                            <td>November 2025</td>
+                            <td>23</td>
+                            <td>21</td>
+                            <td>2</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 91%; background: var(--green);"></div>
+                                </div>
+                                91%
+                            </td>
+                            <td><span class="status-badge status-excellent">Good</span></td>
+                        </tr>
+                        <tr>
+                            <td>December 2025</td>
+                            <td>18</td>
+                            <td>18</td>
+                            <td>0</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 100%; background: var(--green);"></div>
+                                </div>
+                                100%
+                            </td>
+                            <td><span class="status-badge status-excellent">Perfect</span></td>
+                        </tr>
+                        <tr>
+                            <td>January 2026</td>
+                            <td>20</td>
+                            <td>16</td>
+                            <td>4</td>
+                            <td>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 80%; background: var(--yellow);"></div>
+                                </div>
+                                80%
+                            </td>
+                            <td><span class="status-badge status-good">Average</span></td>
+                        </tr>
+                        <tr>
+                            <td>February 2026</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td style="color: #888;">Upcoming</td>
+                        </tr>
+                        <tr>
+                            <td>March 2026</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td style="color: #888;">Upcoming</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Sardar Bhagat Singh Academy | Pokhra Tola, Gaunar Khas, Chauri Chaura, Gorakhpur-273201 (UP)</p>
+        <p>© 2025 SBS Academy. All rights reserved.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = sessionStorage.getItem('sbsPortalToken');
+            const studentProfile = sessionStorage.getItem('sbsStudentProfile');
+
+            if (!token || !studentProfile) {
+                // Not logged in, redirect
+                window.location.href = 'parentsportal.html';
+                return;
+            }
+
+            try {
+                const student = JSON.parse(studentProfile);
+                const name = student.name || 'Student';
+                const admissionNo = student.admissionNo || student.admissionNumber || 'N/A';
+
+                const headerText = `Student: <strong>${name} (${admissionNo})</strong> | Academic Session: 2025-26`;
+                document.getElementById('studentDetailHeader').innerHTML = headerText;
+
+            } catch (e) {
+                console.error('Error parsing student profile', e);
+            }
+        });
+    </script>
+</body>
+
+</html>
